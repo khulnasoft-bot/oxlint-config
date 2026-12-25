@@ -3,7 +3,6 @@
 //     https://opensource.org/licenses/Apache-2.0
 
 import nkzw from '@nkzw/oxlint-config';
-import { defineConfig } from 'oxlint';
 
 const typeScriptFiles = ['**/*.{ts,tsx,mts,cts}'];
 const typeScriptTests = [
@@ -11,10 +10,25 @@ const typeScriptTests = [
   '**/__tests__/**/*.{ts,tsx,mts,cts}',
 ];
 
-export default defineConfig({
+// `lint.extends` in Vite+ does not inherit top-level `env`, so the globals are
+// repeated in an override that matches every file.
+const env = {
+  browser: true,
+  builtin: true,
+  es2024: true,
+  node: true,
+};
+
+/** @satisfies {import('oxlint').OxlintConfig} */
+const config = {
   ...nkzw,
+  env,
   ignorePatterns: ['**/node_modules/**'],
   overrides: [
+    {
+      env,
+      files: ['**/*'],
+    },
     // nkzw exempts specific application entry points from no-console.
     ...nkzw.overrides.filter(({ rules }) => rules?.['no-console'] !== 'off'),
     {
@@ -84,4 +98,6 @@ export default defineConfig({
     'typescript/use-unknown-in-catch-callback-variable': 'error',
     'unicorn/prefer-set-has': 'error',
   },
-});
+};
+
+export default config;

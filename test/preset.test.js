@@ -86,7 +86,6 @@ const expectedFindings = [
   'promises.ts typescript(no-misused-promises) error',
   'promises.ts typescript(return-await) error',
   'self.ts import(no-self-import) error',
-  'server/src/app.tsx eslint(no-console) error',
   'throw.js eslint(no-throw-literal) error',
   'throw.ts typescript(only-throw-error) error',
 ];

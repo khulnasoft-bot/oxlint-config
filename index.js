@@ -29,8 +29,7 @@ const config = {
       env,
       files: ['**/*'],
     },
-    // nkzw exempts specific application entry points from no-console.
-    ...nkzw.overrides.filter(({ rules }) => rules?.['no-console'] !== 'off'),
+    ...(nkzw.overrides ?? []),
     {
       files: typeScriptFiles,
       rules: {
@@ -65,8 +64,12 @@ const config = {
     ...nkzw.rules,
 
     eqeqeq: 'error',
+    'import/no-duplicates': ['error', { considerQueryString: true }],
     'import/no-self-import': 'error',
+    'no-console': 'off',
     'no-eval': 'error',
+    'promise/no-new-statics': 'error',
+    'typescript/no-useless-empty-export': 'error',
     'typescript/unbound-method': 'error',
 
     // Keep types out of runtime imports.
